@@ -1,0 +1,126 @@
+import { useState, useEffect } from 'react'
+import bgr from './images/bgr/bgr.jpg'
+import bgrMobileJpg from './images/bgr/bgr_mobile.jpg'
+import centralMobile from './images/icon/CEN.png'
+import coopMobile from './images/icon/SG.png'
+import banleMobile from './images/icon/GT.png'
+import './App.css'
+
+function App() {
+  
+
+  const handleLinkClick = (linkName, linkUrl) => {
+    trackLinkClick(linkName, linkUrl);
+  };
+
+  return (
+    <div
+      className="fixed top-0 left-0 w-screen h-screen z-[-1] m-0 p-0 bg-gradient-to-b from-[#fffbe7] to-[#f7e09e]"
+    >
+      {/* Mobile Container - Gom tất cả thành phần mobile */}
+      <div className="flex sm:hidden flex-col w-full h-screen pb-0">
+        {/* Mobile background layer */}
+        <div
+          className="absolute top-0 left-0 w-full h-full z-0 object-scale"
+          style={{
+            backgroundImage: `url(${bgrMobileJpg})`,
+            backgroundSize: 'cover',
+            backgroundPosition: 'center',
+            backgroundRepeat: 'no-repeat',
+          }}
+        />
+        
+        {/* 3 logo */}
+        <div className='flex flex-col items-center w-full mt-[320px] px-4 z-10 space-y-3'>
+          <a 
+            href="https://zalo.me/s/886890990835804119?c=abbott-gt-festive-2026" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="flex justify-center w-full"
+            onClick={() => handleLinkClick('Bán lẻ Mobile', 'https://zalo.me/s/886890990835804119?c=abbott-gt-festive-2026')}
+          >
+            <img src={banleMobile} alt="Bán lẻ" className="w-[95%] h-[95%] rounded-lg" />
+          </a>
+
+          <a 
+            href="https://zalo.me/s/886890990835804119?c=abbott-bigc-festive-2026" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="flex justify-center w-full"
+            onClick={() => handleLinkClick('Central Retail Mobile', 'https://zalo.me/s/886890990835804119?c=abbott-bigc-festive-2026')}
+          >
+            <img src={centralMobile} alt="Central Retail" className="w-[95%] h-[95%] rounded-lg" />
+          </a>
+          
+          <a 
+            href="https://zalo.me/s/886890990835804119?c=abbott-coop-festive-2026" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="flex justify-center w-full"
+            onClick={() => handleLinkClick('Co.opmart Mobile', 'https://zalo.me/s/886890990835804119?c=abbott-coop-festive-2026')}
+          >
+            <img src={coopMobile} alt="Co.opmart" className="w-[95%] h-[95%] rounded-lg" />
+          </a>
+        </div>
+      </div>
+      <div className="relative w-full h-full">
+        {/*------------------------*/}
+        {/* Desktop */}
+        <img
+          src={bgr}
+          alt=""
+          className="absolute top-0 left-0 w-full h-full object-scale z-[1] pointer-events-none select-none hidden sm:block"
+        />
+        
+        {/* Table 3 ô logo - DESKTOP */}
+        <div className="relative w-full flex justify-center sm:absolute sm:left-[74%] sm:-translate-x-1/2 sm:bottom-[30%] sm:z-10 sm:mt-0">
+          <table className="hidden sm:table bg-transparent border-separate border-spacing-0 sm:border-spacing-x-6 mt-0">
+            <tbody>
+              {/* <tr>
+                  <td colSpan="3" className="pb-2 text-center">
+                    <span className="font-brandon font-bold text-[19px] text-[#93175b] ">Vui lòng bấm chọn điểm bán hàng bên dưới để tìm hiểu danh sách cửa hàng và thể lệ tham gia</span>
+                  </td>
+              </tr> */}
+              <tr>
+                  <td className="sm:w-[270px] h-auto align-middle text-center p-0 overflow-hidden transform transition-all duration-300 hover:scale-110 hover:shadow-[0_0_30px_rgba(255,255,255,0.8)] rounded-lg hover:bg-white/10">
+                    <a 
+                      href="https://zalo.me/s/886890990835804119?c=abbott-gt-festive-2026" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      onClick={() => handleLinkClick('Bán lẻ Desktop', 'https://zalo.me/s/886890990835804119?c=abbott-gt-festive-2026')}
+                    >
+                      <img src={banleMobile} alt="Bán lẻ" className="w-[270px] h-auto object-contain sm:block" />
+                    </a>
+                  </td>
+                  <td className="sm:w-[270px] h-auto align-middle text-center p-0 overflow-hidden transform transition-all duration-300 hover:scale-110 hover:shadow-[0_0_30px_rgba(255,255,255,0.8)] rounded-lg hover:bg-white/10">
+                    <a 
+                      href="https://zalo.me/s/886890990835804119?c=abbott-bigc-festive-2026" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      onClick={() => handleLinkClick('Central Retail Desktop', 'https://zalo.me/s/886890990835804119?c=abbott-bigc-festive-2026')}
+                    >
+                      <img src={centralMobile} alt="Central Retail" className="w-[270px] h-auto object-contain sm:block" />
+                    </a>
+                  </td>
+                </tr>
+                <tr>
+                  <td colSpan={2} className=" h-auto align-middle text-center pt-1 overflow-hidden transform transition-all duration-300 hover:scale-110 hover:shadow-[0_0_30px_rgba(255,255,255,0.8)] rounded-lg hover:bg-white/10">
+                    <a 
+                      href="https://zalo.me/s/886890990835804119?c=abbott-coop-festive-2026" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      onClick={() => handleLinkClick('Co.opmart Desktop', 'https://zalo.me/s/886890990835804119?c=abbott-coop-festive-2026')}
+                    >
+                      <img src={coopMobile} alt="Co.opmart" className="w-[270px] mx-auto h-auto object-contain sm:block" />
+                    </a>
+                  </td>
+                </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default App
